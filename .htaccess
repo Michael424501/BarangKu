@@ -1,0 +1,13 @@
+# BarangKu - Apache URL Rewriting
+# File: .htaccess
+#
+# Redirect semua request ke index.php (Front Controller Pattern)
+# Kecuali file statis (CSS, JS, gambar)
+
+Options -Indexes
+RewriteEngine On
+
+# Jika bukan file atau folder yang ada → redirect ke index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
